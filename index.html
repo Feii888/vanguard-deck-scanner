@@ -6,10 +6,10 @@
 <head>
 <meta charset="utf-8">
 <!-- csp:start (written by tools/prepare-page.ps1) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-/RQAiduv2g+qL+E8AoB+SOw1/r3Hb8w6XTYe2yAW6C0=' https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js@v5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/ https://gc.zgo.at/count.v4.js 'wasm-unsafe-eval'; worker-src blob: https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js@v5.1.1/; child-src blob: https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js@v5.1.1/; connect-src 'self' https: data: blob:; img-src 'self' data: blob: https://decklog.bushiroad.com https://decklog-en.bushiroad.com https://pbs.twimg.com https://feii888.goatcounter.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-3yACEQPTeU3kgyTYTzNYDbxOC1A7rPCtWtbbVvD7rrM=' https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js@v5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/ https://gc.zgo.at/count.v4.js 'wasm-unsafe-eval'; worker-src blob: https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js@v5.1.1/; child-src blob: https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js@v5.1.1/; connect-src 'self' https: data: blob:; img-src 'self' data: blob: https://decklog.bushiroad.com https://decklog-en.bushiroad.com https://pbs.twimg.com https://feii888.goatcounter.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <!-- csp:end -->
 <!-- The version, stamped by tools/prepare-page.ps1 when the site is built. -->
-<meta name="build" content="2026-11-30.1509">
+<meta name="build" content="2026-11-30.1702">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Vanguard Deck Scanner</title>
 <meta name="description" content="Paste or drop Cardfight!! Vanguard results images or X links, read every Decklog deck code in them, and see each deck's snapshot, grouped by team and seed.">
@@ -637,7 +637,8 @@ body.has-decks { padding-bottom: 96px; }
 </svg>
 <div class="wrap">
   <div class="copy-note" id="copyNote" role="note" hidden>
-    <p>This is an <b>unofficial copy</b> of Vanguard Deck Scanner. The original is at <a href="https://feii888.github.io/vanguard-deck-scanner/">feii888.github.io/vanguard-deck-scanner</a>.</p>
+    <p id="copyText">This is an <b>unofficial copy</b> of Vanguard Deck Scanner. The original is at <a href="https://feii888.github.io/vanguard-deck-scanner/">feii888.github.io/vanguard-deck-scanner</a>.</p>
+    <p id="framedText" hidden>You're seeing Vanguard Deck Scanner <b>inside another website</b>. The original is at <a href="https://feii888.github.io/vanguard-deck-scanner/" target="_blank" rel="noopener">feii888.github.io/vanguard-deck-scanner</a>.</p>
   </div>
   <header class="top">
     <div class="brand">
@@ -844,9 +845,9 @@ body.has-decks { padding-bottom: 96px; }
       <div class="qa"><h4>Why are numbers like 13000 ignored?</h4><p>Those are card power values printed on the card art. Decklog codes are 5 or 6 letters and digits, never digits only, and never contain the letters O or I.</p></div>
       <div class="qa"><h4>How do I compare decks side by side?</h4><p>Tick “Compare” on the deck cards you want. A Compare tab appears between Scanner and Guide &amp; hotkeys. To get there, click the red hexagon symbol on the right of any ticked Compare button, or the red Compare button at the bottom of the screen. Decks you mark from different images and teams all collect in the same tab. Marks last until you reload the page.</p></div>
       <div class="qa"><h4>How do I take decks out of the comparison?</h4><p>In the Compare tab, tick the decks to remove and press Unmark selected, or press Unmark all. Unticking “Compare” on a deck card works too. Unmarking doesn't remove the deck from the Scanner tab.</p></div>
-      <div class="qa"><h4>Can I send my results to someone?</h4><p>Yes. Press <b>Share</b> above the results to get a short link, like feii888.github.io/vanguard-deck-scanner/#s=k7Qp2xNa9F. On a computer it's copied straight away, ready to paste into LINE, Discord, X, a message or an email; on a phone or tablet, tap <b>Share…</b> to pick an app. The same results always give the same link. Whoever opens it sees the same decks, placements, seats and Compare picks, with the deck pictures loading straight from Decklog. Pictures from X posts come back too; pictures from your own device can't come along, so their decks show without the picture. They can add their own images as well, and press Share to pass on their version.</p></div>
+      <div class="qa"><h4>Can I send my results to someone?</h4><p>Yes. Press <b>Share</b> above the results to get a short link, like feii888.github.io/vanguard-deck-scanner/#s=k7Qp2xNa9F. On a computer it's copied straight away, ready to paste into LINE, Discord, X, a message or an email; on a phone or tablet, tap <b>Share…</b> to pick an app. The same results always give the same link. Whoever opens it sees the same decks, placements, seats and Compare picks, with the deck pictures loading straight from Decklog. Pictures from X posts come back too; pictures from your own device can't come along, so their decks show without the picture. They can add their own images as well, and press Share to pass on their version. The downloaded .html file and the Mac app make a longer link instead, which carries the results itself and works the same.</p></div>
       <div class="qa"><h4>Is there a limit on sharing?</h4><p>Up to 10 share links a minute from one browser. More than that pauses sharing for 5 minutes, and the share box tells you when you can share again. The short-link service has the same limit for each internet connection; if a whole club on one Wi-Fi goes over it, Share simply hands out the full link instead, which works the same.</p></div>
-      <div class="qa"><h4>Is a share link private?</h4><p>For a short link, the shared decks, placements and seats are stored on the app's own small server (on Cloudflare), under a code made from the results themselves, so only someone with the link can find them. Nothing about you is stored, and pictures from your own device never leave it. If that server can't be reached, Share makes a longer link that carries the results itself instead, in the part after the #, which browsers never send to any server. On the website copy, the anonymous usage counts (GoatCounter) record share links, so the app's maker can check links that don't open. Anyone who has a link can open it, so send it to whoever you like. Links made in the downloaded .html file or the Mac app point to the website, so they work for anyone.</p></div>
+      <div class="qa"><h4>Is a share link private?</h4><p>For a short link, the shared decks, placements and seats are stored on the app's own small server (on Cloudflare), under a code made from the results themselves, so only someone with the link can find them. Nothing about you is stored, and pictures from your own device never leave it. If that server can't be reached, Share makes a longer link that carries the results itself instead, in the part after the #, which browsers never send to any server. On the website copy, the anonymous usage counts (GoatCounter) record share links, so the app's maker can check links that don't open. Anyone who has a link can open it, so send it to whoever you like. The downloaded .html file and the Mac app always make the longer link, pointing to the website, so it works for anyone; short links you open there open on the website.</p></div>
       <div class="qa"><h4>What does the JP / EN switch do?</h4><p>Japanese and English Decklog are separate sites with separate codes. Use EN for codes from decklog-en.bushiroad.com.</p></div>
     </div>
 
@@ -865,10 +866,10 @@ body.has-decks { padding-bottom: 96px; }
       <div class="qa hosted-only" hidden><h4>Where do I get the Mac app?</h4><p><a href="Vanguard%20Deck%20Scanner%20for%20Mac.zip" download>Download Vanguard Deck Scanner for Mac (zip)</a>. Unzip it, move the app to Applications and allow it once, as described below.</p></div>
       <div class="qa"><h4>The Mac app says Apple can't check it for malware. Is it safe?</h4><p>That message appears for every app that isn't signed with a paid Apple developer certificate. Allow it once: on macOS 15 or newer, open System Settings → Privacy &amp; Security and click Open Anyway; on older versions, right-click the app, choose Open, then Open again. Inside the app is a short launcher script and this page, and you can read both (right-click the app → Show Package Contents). If you'd rather not approve anything, open the .html file instead: it runs inside your browser with no prompt.</p></div>
       <div class="qa"><h4>Are my images uploaded anywhere?</h4><p>No. Text is read inside your browser. Only the deck codes go to Decklog, to fetch the deck pictures. For an X link, the post's number goes to FxTwitter, a free public service that lists the post's pictures, and the pictures download from X's own image server. The text reader itself (about 5 MB) downloads once from jsDelivr. On the website copy, anonymous visit counts go to GoatCounter (see the next question).</p></div>
-      <div class="qa"><h4>Does it count visitors?</h4><p>Only the website copy (feii888.github.io). It counts visits and a few actions, such as “scan started”, “X link used”, “results shared”, “shared results opened” or “every code found”, with GoatCounter, so its maker can see how much it gets used. For an X link, it also records which post was scanned (the post's public address, such as x.com/account/status/number). For sharing, it records each share link that's made, opened or fails to open (usually the short link, like …/#s=k7Qp2xNa9F), when a full link had to be used instead and why, and when sharing was paused, so its maker can check links that don't work. It also notes when a browser is too old to read pictures (just the kind of device, like “iPhone”). Opening a recorded link shows only what was shared: the deck codes, placements, seats and X posts. It sets no cookies and doesn't record who you are; pictures and other links are never sent. GoatCounter only sees what any website sees: the browser, screen size, country and the page you came from. The downloaded .html file and the Mac app count nothing. A copy of the app on another website sends only that website's address, once per visit, so its maker can find copies.</p></div>
+      <div class="qa"><h4>Does it count visitors?</h4><p>Only the website copy (feii888.github.io). It counts visits and a few actions, such as “scan started”, “X link used”, “results shared”, “shared results opened” or “every code found”, with GoatCounter, so its maker can see how much it gets used. For an X link, it also records which post was scanned (the post's public address, such as x.com/account/status/number). For sharing, it records each share link that's made, opened or fails to open (usually the short link, like …/#s=k7Qp2xNa9F), when a full link had to be used instead and why, and when sharing was paused, so its maker can check links that don't work. It also notes when a browser is too old to read pictures (just the kind of device, like “iPhone”). Opening a recorded link shows only what was shared: the deck codes, placements, seats and X posts. It sets no cookies and doesn't record who you are; pictures and other links are never sent. GoatCounter only sees what any website sees: the browser, screen size, country and the page you came from. The downloaded .html file and the Mac app count nothing. A copy of the app on another website, or the app shown inside another website's page, sends only that website's address, once per visit, so its maker can find them.</p></div>
       <div class="qa"><h4>Does it need an internet connection?</h4><p>Yes: for the text reader on first use, and for the deck pictures from Decklog.</p></div>
       <div class="qa"><h4>How do I update the app?</h4><p>Replace index.html with the new file and reload: <kbd>F5</kbd> on Windows, <kbd>⌘ Cmd</kbd>+<kbd>R</kbd> on Mac. Images on screen are cleared by a reload, so add them again. This copy is version <span class="build-id">dev</span>.</p></div>
-      <div class="qa"><h4>Can I put this app on my own website?</h4><p>Please share the link instead: <a href="https://feii888.github.io/vanguard-deck-scanner/">feii888.github.io/vanguard-deck-scanner</a> always has the newest version, and share links open there. You're welcome to download the .html file or the Mac app for your own use, but the app is copyrighted (all rights reserved), so copying it to another website or reusing its code isn't allowed. A copy on another website shows a note pointing to the original, and short share links don't open there.</p></div>
+      <div class="qa"><h4>Can I put this app on my own website?</h4><p>Please share the link instead: <a href="https://feii888.github.io/vanguard-deck-scanner/">feii888.github.io/vanguard-deck-scanner</a> always has the newest version, and share links open there. You're welcome to download the .html file or the Mac app for your own use, but the app is copyrighted (all rights reserved), so copying it to another website or reusing its code isn't allowed. A copy on another website, or this app shown inside another website's page, gets a note pointing to the original, and short share links don't work on copies.</p></div>
     </div>
   </section>
 
@@ -914,6 +915,10 @@ const COUNTER_SRI = 'sha384-nRw6qfbWyJha9LhsOtSb2YJDyZdKvvCFh0fJYlkquSFjUxp9FVNu
 const SHARE_HOME = 'https://feii888.github.io/vanguard-deck-scanner/';      // where share links point
 const HOME_HOST = new URL(SHARE_HOME).hostname;                            // the original website
 let SHORT_API = 'https://vds-share.deckshare.workers.dev';                // short-link Worker; empty: full links only
+// Short links work only on the website (and the local test server): the short-link service turns everything else away,
+// the downloaded .html file and the Mac app included. Those make full links, and open short links on the website.
+const SHORT_LINKS = /^https?:$/.test(location.protocol);
+const MAX_PASTE = 40000; // pasted, dropped or typed text is read this far (further than the longest share link)
 const MAX_IMAGE_BYTES = 30 * 1024 * 1024;                                  // bigger pictures are refused
 // The version, stamped in by build-site.ps1 ("dev" when run from the project folder).
 const BUILD = (document.querySelector('meta[name="build"]') || {}).content || 'dev';
@@ -1036,7 +1041,9 @@ let nextId = 1;
 // personal, and never pictures. The links it records are a scanned X post's public address and, for
 // troubleshooting, share links made or opened (usually the short #s= link; opening one shows the shared decks).
 // Local copies (the .html file, the Mac app) count nothing.
-const COUNTED = location.protocol === 'https:' && location.hostname === HOME_HOST;
+// Shown inside another website's page (a frame): nothing is counted then, except which website (see noteElsewhere).
+const FRAMED = (() => { try { return window.top !== window.self; } catch { return true; } })();
+const COUNTED = location.protocol === 'https:' && location.hostname === HOME_HOST && !FRAMED;
 const pendingCounts = [];
 function track(path, title) {
   if (TESTING) { // the test bench reads what would have been sent
@@ -1058,16 +1065,29 @@ function startCounting() {
 // .html file and the Mac app open from the computer itself (file:), so they never count as copies.
 const isCopy = (loc = location) => /^https?:$/.test(loc.protocol) && loc.hostname !== HOME_HOST
   && !/^(localhost|127\.0\.0\.1|\[::1\])$/.test(loc.hostname);
-// On a copy: a note pointing to the original, and one GoatCounter count with the copy's address (once per tab), so
-// copies can be found. Nothing else is counted there.
-function noteCopy() {
+// The website showing the app in a frame: the browser's list of outer pages, or else the page it came from.
+function framingHost() {
+  try {
+    const outer = [...(location.ancestorOrigins || [])].reverse().find(o => o && o !== 'null');
+    if (outer) return new URL(outer).hostname;
+  } catch { /* not listed */ }
+  try { if (document.referrer) return new URL(document.referrer).hostname; } catch { /* no address */ }
+  return 'unknown';
+}
+// On a copy, or inside another website's page: a note pointing to the original, and one GoatCounter count with that
+// website's address (once per tab), so they can be found. Nothing else is counted there.
+function noteElsewhere(kind) { // 'copy' or 'framed'
   $('#copyNote').hidden = false;
-  if (!firstTimeThisTab('vds:copy-seen')) return;
-  const path = `copy-seen/${location.hostname}`, title = `Unofficial copy: ${(location.origin + location.pathname).slice(0, 500)}`;
+  $('#copyText').hidden = kind !== 'copy';
+  $('#framedText').hidden = kind !== 'framed';
+  if (!firstTimeThisTab('vds:elsewhere')) return;
+  const host = kind === 'copy' ? location.hostname : framingHost();
+  const path = `${kind === 'copy' ? 'copy-seen' : 'framed'}/${host}`;
+  const title = kind === 'copy' ? `Unofficial copy: ${(location.origin + location.pathname).slice(0, 500)}` : `Shown inside another website: ${host}`;
   if (TESTING) { track(path, title); return; } // the test bench reads what would have been sent
   const s = h('script', {
-    src: COUNTER_SRC, integrity: COUNTER_SRI, crossorigin: 'anonymous',
-    'data-goatcounter': COUNTER, 'data-goatcounter-settings': '{"no_onload":true}', // no page view, just this count
+    src: COUNTER_SRC, integrity: COUNTER_SRI, crossorigin: 'anonymous', 'data-goatcounter': COUNTER,
+    'data-goatcounter-settings': '{"no_onload":true,"allow_frame":true}', // no page view, just this count (frames too)
   });
   s.async = true;
   s.onload = () => { try { window.goatcounter.count({ path, title, event: true }); } catch { /* blocked */ } };
@@ -2752,8 +2772,10 @@ function parseCodes(text, bare) {
 /* ================= links: X / Twitter posts, picture links, Decklog links ================= */
 // An X post link in any form: x.com, twitter.com, mobile., fxtwitter, vxtwitter, fixupx, nitter, xcancel…,
 // with or without https://, /i/status/, /photo/1 or tracking parameters after the ID.
-const X_POST_RE = /(?:https?:\/\/)?(?<![\w-])(?:[\w-]+\.)*(?:x|twitter|fxtwitter|vxtwitter|fixupx|fixvx|twittpr|nitter|xcancel)\.[a-z.]{2,12}\/(?:[^\s?#"'<>]*?\/)?status(?:es)?\/(\d{5,25})/gi;
-const IMG_URL_RE = /https?:\/\/[^\s"'<>]+?\.(?:png|jpe?g|webp|gif|bmp)(?:\?[^\s"'<>]*)?(?=$|[\s"'<>])|https?:\/\/pbs\.twimg\.com\/media\/[^\s"'<>]+/gi;
+// Every repeat in these patterns has an upper limit, so crafted text can't make them crawl (a security test found
+// that 16,000 characters of "a.a.a." took 2 seconds before); pasted text is also cut at MAX_PASTE.
+const X_POST_RE = /(?:https?:\/\/)?(?<![\w-])(?:[\w-]{1,63}\.){0,4}(?:x|twitter|fxtwitter|vxtwitter|fixupx|fixvx|twittpr|nitter|xcancel)\.[a-z.]{2,12}\/(?:[^\s?#"'<>]{0,200}?\/)?status(?:es)?\/(\d{5,25})/gi;
+const IMG_URL_RE = /https?:\/\/[^\s"'<>]{1,2000}?\.(?:png|jpe?g|webp|gif|bmp)(?:\?[^\s"'<>]{0,2000})?(?=$|[\s"'<>])|https?:\/\/pbs\.twimg\.com\/media\/[^\s"'<>]{1,2000}/gi;
 // Public services that return a post's pictures without logging in. X's own embed service only answers X's own pages.
 // What they answer is checked: only pictures on X's own image server are downloaded, and the account name must look
 // like one, so a misbehaving service can't send the browser anywhere else.
@@ -2825,11 +2847,11 @@ async function importXPost(id) {
   if (failed) toast(`${plural(failed, 'picture')} from that post couldn’t be downloaded. Copy ${failed > 1 ? 'them' : 'it'} from X and paste instead.`);
 }
 // Link addresses hidden behind copied link text: <a href> and <img src> in the copied HTML.
-const linksInHtml = html => [...String(html || '').matchAll(/\b(?:href|src)\s*=\s*["']([^"']+)["']/gi)].map(m => m[1]).join('\n');
+const linksInHtml = html => [...String(html || '').slice(0, 5 * MAX_PASTE).matchAll(/\b(?:href|src)\s{0,9}=\s{0,9}["']([^"'<>]{1,2000})["']/gi)].map(m => m[1]).join('\n');
 // Handles every kind of link the app understands. Returns false when the text held nothing it could use.
 // `bare` also reads plain codes ("1E74U4"); only for typed text or a short paste.
 function handleLinks(text, bare) {
-  text = String(text || '');
+  text = String(text || '').slice(0, MAX_PASTE);
   // A share link from this app, pasted or dropped instead of opened: open it here.
   const shareLink = SHARE_RE.exec(text);
   if (shareLink) { goView('scanner'); openShareLink(shareLink[1]); return true; }
@@ -2891,6 +2913,8 @@ async function copyAll(link) {
      checked against it.
    - If the Worker can't be reached, Share falls back to a full link that carries the data itself:
      …/#share=2<base64url of format 2>. Old full links ("#share=1z…", "1j…": JSON, format 1) still open.
+   - The downloaded file and the Mac app always make full links, and open short links on the website (SHORT_LINKS):
+     the Worker answers only the website, since the "null" origin those send can be faked by any website.
    - The part after # is never sent to a server by the browser, so GitHub and GoatCounter only see the page address.
    - Opening a link rebuilds the results (the deck pictures load from Decklog as usual), with every field checked.
      Pictures from your own device can't come along; pictures from X can, as X's own picture address.
@@ -2998,7 +3022,7 @@ function collectShare() {
 // Checks a share link's contents field by field. Anything malformed is dropped, never trusted.
 function readShare(data) {
   if (!data || data.v !== 1 || !Array.isArray(data.s)) throw new Error('unknown format');
-  const site = KEY_SITE[data.e] || state.site;
+  const site = data.e === 'e' ? 'en' : data.e === 'j' ? 'jp' : state.site; // exact letters only (a "__proto__" can't sneak in)
   const sources = data.s.slice(0, SHARE_LIMITS.sources).map(o => {
     if (!o || typeof o !== 'object' || !Array.isArray(o.d)) return null;
     const decks = o.d.slice(0, SHARE_LIMITS.decks).map(v => {
@@ -3211,7 +3235,7 @@ const SHORT_FAILED = {
 };
 async function makeShareLink(share) {
   const bytes = encodeShare(share), text = toB64url(bytes), full = why => ({ part: 'share=2' + text, short: false, why });
-  if (!SHORT_API || !(window.crypto && crypto.subtle)) return full(null);
+  if (!SHORT_API || !SHORT_LINKS || !(window.crypto && crypto.subtle)) return full(null);
   let why = 'down';
   try {
     const id = await fingerprint(bytes);
@@ -3243,6 +3267,13 @@ async function fetchShort(id) {
   }
   throw last || fail('unreachable');
 }
+// The downloaded file and the Mac app can't read short links (the short-link service answers only the website), so a
+// short link opens on the website, in a new tab.
+function openOnWebsite(part) {
+  const w = window.open(`${SHARE_HOME}#${part}`, '_blank');
+  if (w) { try { w.opener = null; } catch { /* already separate */ } toast('Short links only work on the website, so it opened in a new tab'); }
+  else toast('Short links only work on the website. Paste the link into your browser’s address bar.');
+}
 // `part`: "s=<id>" (short link), "share=2…" (full link) or "share=1z…" (old full link).
 async function openShareLink(part) {
   if (part === shared.part) { toast('Those shared results are already open'); return; }
@@ -3252,6 +3283,7 @@ async function openShareLink(part) {
     if (!m) throw fail('not a share link');
     if (m[1] === 's') {
       if (!/^[A-Za-z0-9_-]{10}$/.test(m[2])) throw fail('not a share link');
+      if (!SHORT_LINKS) { openOnWebsite(part); return; }
       toast('Loading the shared results…');
       stage = 'fetch';
       const bytes = await fetchShort(m[2]);
@@ -3359,7 +3391,7 @@ function shareResults() {
   shareBox.json = json; shareBox.url = shareBox.part = null;
   $('#shareBox').hidden = false;
   $('#shareUrl').hidden = $('#shareCopy').hidden = false;
-  $('#shareStatus').textContent = SHORT_API ? 'Making a short link…' : 'Making the link…';
+  $('#shareStatus').textContent = SHORT_API && SHORT_LINKS ? 'Making a short link…' : 'Making the link…';
   $('#shareUrl').value = '';
   $('#shareCopy').disabled = $('#shareSend').disabled = true;
   $('#shareSend').hidden = !(IS_TOUCH && navigator.share);
@@ -3577,7 +3609,8 @@ function applyPlatform() {
       h('link', { rel: 'apple-touch-icon', href: 'apple-touch-icon.png' }));
     document.querySelectorAll('.hosted-only').forEach(e => { e.hidden = false; });
   }
-  if (isCopy()) noteCopy();
+  if (isCopy()) noteElsewhere('copy');
+  else if (FRAMED) noteElsewhere('framed');
   startCounting();
 }
 document.addEventListener('click', e => {
@@ -3592,7 +3625,7 @@ $('#addForm').addEventListener('submit', e => {
   e.preventDefault();
   const inp = $('#codeInput');
   if (!inp.value.trim()) { toast('Type a deck code, or paste a Decklog or X link'); return; }
-  const v = inp.value;
+  const v = inp.value.slice(0, MAX_PASTE);
   if (!handleLinks(v, true)) { toast('No deck code or link found in that'); return; }
   // Keep the text when part of it wasn't a valid code, so a typo can be fixed.
   if (!parseCodes(v.replace(X_POST_RE, ' ').replace(IMG_URL_RE, ' '), true).bad.length) inp.value = '';
@@ -3634,10 +3667,10 @@ document.addEventListener('paste', e => {
   const cd = e.clipboardData; if (!cd) return;
   const files = [...(cd.items || [])].filter(i => i.kind === 'file' && i.type.startsWith('image/')).map(i => i.getAsFile()).filter(Boolean);
   if (files.length) { e.preventDefault(); handleFiles(files); return; }
-  const text = cd.getData('text/plain') || cd.getData('text') || '';
+  const text = (cd.getData('text/plain') || cd.getData('text') || '').slice(0, MAX_PASTE);
   // A copied hyperlink can carry only its visible (often shortened) text; the real address is in the HTML.
   const links = linksInHtml(cd.getData('text/html'));
-  const all = text + '\n' + links;
+  const all = (text + '\n' + links).slice(0, MAX_PASTE);
   if (!all.trim()) return;
   const typing = isTyping(e.target);
   // Ordinary words pasted into a text box stay ordinary text; links work anywhere, the code box included.
@@ -3655,7 +3688,7 @@ setTimeout(prewarm, 300);
 // Test hooks for the test bench (tests/), only on a local test server: not on the website or in local copies.
 if (TESTING) window.__vds = {
   CFG, state, readWords, extractItems, analyzeGrid, track, collectShare, openShareLink, unpackShare, readShare, encodeShare, decodeShare,
-  readerSupported, oldBrowserKind, OLD_BROWSER, SHARE_RATE, sharePauseLeft, isCopy, noteCopy,
+  readerSupported, oldBrowserKind, OLD_BROWSER, SHARE_RATE, sharePauseLeft, isCopy, noteElsewhere, framingHost, FRAMED, MAX_PASTE,
   setShortApi(url) { SHORT_API = url; },
   async shareLink() { return `${SHARE_BASE}#${(await makeShareLink(collectShare())).part}`; },
   async scanUrl(url, name) {
