@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8">
 <!-- csp:start (written by tools/prepare-page.ps1) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Y2C/2BHE9q8Qc5uMp/C/+QvpyHIuBdxB+30ZMJAjHy0=' https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js@v5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/ https://gc.zgo.at/count.v4.js 'wasm-unsafe-eval'; worker-src blob: https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js@v5.1.1/; child-src blob: https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js@v5.1.1/; connect-src 'self' https: data: blob:; img-src 'self' data: blob: https://decklog.bushiroad.com https://decklog-en.bushiroad.com https://pbs.twimg.com https://feii888.goatcounter.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-mzseEu4WIJ5qydNQDZM+wFJdx1m0O/BBxHSdlXp11TM=' https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js@v5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/ https://gc.zgo.at/count.v4.js 'wasm-unsafe-eval'; worker-src blob: https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js@v5.1.1/; child-src blob: https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js@v5.1.1/; connect-src 'self' https: data: blob:; img-src 'self' data: blob: https://decklog.bushiroad.com https://decklog-en.bushiroad.com https://pbs.twimg.com https://feii888.goatcounter.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <!-- csp:end -->
 <!-- The version, stamped by tools/prepare-page.ps1 when the site is built. -->
-<meta name="build" content="2026-11-30.1300">
+<meta name="build" content="2026-11-30.1403">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Vanguard Deck Scanner</title>
 <meta name="description" content="Paste or drop Cardfight!! Vanguard results images or X links, read every Decklog deck code in them, and see each deck's snapshot, grouped by team and seed.">
@@ -213,6 +213,7 @@ body.dragging .drop::after {
   background: var(--surface); color: var(--ink); font: 500 13px var(--f-code);
 }
 .share-row .btn.ghost { background: var(--surface); }
+#shareClose { margin-left: auto; }
 @media (max-width: 640px) { .share-row { flex-wrap: wrap; } .share-row input { flex-basis: 100%; } }
 .jump { display: flex; flex-wrap: wrap; gap: 6px; flex-basis: 100%; }
 .jump button {
@@ -698,7 +699,7 @@ body.has-decks { padding-bottom: 96px; }
     <button class="btn ghost small" type="button" id="clearAll">Clear all</button>
     <div class="share-box" id="shareBox" hidden>
       <p class="share-status" id="shareStatus" role="status"></p>
-      <div class="share-row">
+      <div class="share-row" id="shareRow">
         <input id="shareUrl" readonly spellcheck="false" aria-label="Share link">
         <button class="btn small" type="button" id="shareSend" hidden>Share…</button>
         <button class="btn small" type="button" id="shareCopy">Copy</button>
@@ -811,6 +812,7 @@ body.has-decks { padding-bottom: 96px; }
       <div class="qa"><h4>Can I scan an image again?</h4><p>Yes. An image you've already scanned is marked “scanned before as Image 2” in the tray, but it isn't blocked, in case you want to re-scan it.</p></div>
       <div class="qa"><h4>Can I keep adding images while a scan is running?</h4><p>Yes. New images wait in the tray for the next Scan.</p></div>
       <div class="qa"><h4>Can images scan as soon as I add them, like before?</h4><p>Tick “Scan as soon as I add images” under the tray. It's off by default and remembered.</p></div>
+      <div class="qa"><h4>My phone says it's too old to read pictures. Why?</h4><p>Reading pictures runs a small program (WebAssembly) in your browser, and the page only lets it run in browsers new enough to keep it safely fenced in. iPhones and iPads need iOS or iPadOS 16 or newer (the iPhone 8 and later can update). Android phones need an up-to-date Chrome from the Play Store; very old phones (Android 5 or older) can't get one. Everything else still works on them: typing codes, Decklog links, share links and Compare.</p></div>
       <div class="qa"><h4>How do I get pictures from an X / Twitter post?</h4><p>Copy the post's link (Share → Copy link, or copy it from the address bar) and paste it anywhere in the app, the code box included. All of the post's pictures go into the tray at full size, named after the account.</p></div>
       <div class="qa"><h4>Which X link formats work?</h4><p>Any link to a post: x.com and twitter.com, mobile links, /i/status/ links, links ending in /photo/1 or with extra bits like ?s=46 after the number, links without https://, copied hyperlinks, and FxTwitter, VxTwitter or Nitter links. Short t.co links can't be opened; copy the post's own link instead.</p></div>
       <div class="qa"><h4>Pasting an X link didn't bring any pictures. Why?</h4><p>The post may be deleted, from a protected account, age-restricted, or have only a video. If the lookup service is down, the app says so: then open the post, right-click a picture, choose <i>Copy image</i> and paste it.</p></div>
@@ -826,6 +828,7 @@ body.has-decks { padding-bottom: 96px; }
       <div class="qa"><h4>How do I compare decks side by side?</h4><p>Tick “Compare” on the deck cards you want. A Compare tab appears between Scanner and Guide &amp; hotkeys. To get there, click the red hexagon symbol on the right of any ticked Compare button, or the red Compare button at the bottom of the screen. Decks you mark from different images and teams all collect in the same tab. Marks last until you reload the page.</p></div>
       <div class="qa"><h4>How do I take decks out of the comparison?</h4><p>In the Compare tab, tick the decks to remove and press Unmark selected, or press Unmark all. Unticking “Compare” on a deck card works too. Unmarking doesn't remove the deck from the Scanner tab.</p></div>
       <div class="qa"><h4>Can I send my results to someone?</h4><p>Yes. Press <b>Share</b> above the results to get a short link, like feii888.github.io/vanguard-deck-scanner/#s=k7Qp2xNa9F. On a computer it's copied straight away, ready to paste into LINE, Discord, X, a message or an email; on a phone or tablet, tap <b>Share…</b> to pick an app. The same results always give the same link. Whoever opens it sees the same decks, placements, seats and Compare picks, with the deck pictures loading straight from Decklog. Pictures from X posts come back too; pictures from your own device can't come along, so their decks show without the picture. They can add their own images as well, and press Share to pass on their version.</p></div>
+      <div class="qa"><h4>Is there a limit on sharing?</h4><p>Up to 10 share links a minute from one browser. More than that pauses sharing for 5 minutes, and the share box tells you when you can share again. The short-link service has the same limit for each internet connection; if a whole club on one Wi-Fi goes over it, Share simply hands out the full link instead, which works the same.</p></div>
       <div class="qa"><h4>Is a share link private?</h4><p>For a short link, the shared decks, placements and seats are stored on the app's own small server (on Cloudflare), under a code made from the results themselves, so only someone with the link can find them. Nothing about you is stored, and pictures from your own device never leave it. If that server can't be reached, Share makes a longer link that carries the results itself instead, in the part after the #, which browsers never send to any server. On the website copy, the anonymous usage counts (GoatCounter) record share links, so the app's maker can check links that don't open. Anyone who has a link can open it, so send it to whoever you like. Links made in the downloaded .html file or the Mac app point to the website, so they work for anyone.</p></div>
       <div class="qa"><h4>What does the JP / EN switch do?</h4><p>Japanese and English Decklog are separate sites with separate codes. Use EN for codes from decklog-en.bushiroad.com.</p></div>
     </div>
@@ -845,7 +848,7 @@ body.has-decks { padding-bottom: 96px; }
       <div class="qa hosted-only" hidden><h4>Where do I get the Mac app?</h4><p><a href="Vanguard%20Deck%20Scanner%20for%20Mac.zip" download>Download Vanguard Deck Scanner for Mac (zip)</a>. Unzip it, move the app to Applications and allow it once, as described below.</p></div>
       <div class="qa"><h4>The Mac app says Apple can't check it for malware. Is it safe?</h4><p>That message appears for every app that isn't signed with a paid Apple developer certificate. Allow it once: on macOS 15 or newer, open System Settings → Privacy &amp; Security and click Open Anyway; on older versions, right-click the app, choose Open, then Open again. Inside the app is a short launcher script and this page, and you can read both (right-click the app → Show Package Contents). If you'd rather not approve anything, open the .html file instead: it runs inside your browser with no prompt.</p></div>
       <div class="qa"><h4>Are my images uploaded anywhere?</h4><p>No. Text is read inside your browser. Only the deck codes go to Decklog, to fetch the deck pictures. For an X link, the post's number goes to FxTwitter, a free public service that lists the post's pictures, and the pictures download from X's own image server. The text reader itself (about 5 MB) downloads once from jsDelivr. On the website copy, anonymous visit counts go to GoatCounter (see the next question).</p></div>
-      <div class="qa"><h4>Does it count visitors?</h4><p>Only the website copy (feii888.github.io). It counts visits and a few actions, such as “scan started”, “X link used”, “results shared”, “shared results opened” or “every code found”, with GoatCounter, so its maker can see how much it gets used. For an X link, it also records which post was scanned (the post's public address, such as x.com/account/status/number). For sharing, it records each share link that's made, opened or fails to open (usually the short link, like …/#s=k7Qp2xNa9F), and when the short-link service didn't answer, so its maker can check links that don't work. Opening a recorded link shows only what was shared: the deck codes, placements, seats and X posts. It sets no cookies and doesn't record who you are; pictures and other links are never sent. GoatCounter only sees what any website sees: the browser, screen size, country and the page you came from. The downloaded .html file and the Mac app count nothing.</p></div>
+      <div class="qa"><h4>Does it count visitors?</h4><p>Only the website copy (feii888.github.io). It counts visits and a few actions, such as “scan started”, “X link used”, “results shared”, “shared results opened” or “every code found”, with GoatCounter, so its maker can see how much it gets used. For an X link, it also records which post was scanned (the post's public address, such as x.com/account/status/number). For sharing, it records each share link that's made, opened or fails to open (usually the short link, like …/#s=k7Qp2xNa9F), when a full link had to be used instead and why, and when sharing was paused, so its maker can check links that don't work. It also notes when a browser is too old to read pictures (just the kind of device, like “iPhone”). Opening a recorded link shows only what was shared: the deck codes, placements, seats and X posts. It sets no cookies and doesn't record who you are; pictures and other links are never sent. GoatCounter only sees what any website sees: the browser, screen size, country and the page you came from. The downloaded .html file and the Mac app count nothing.</p></div>
       <div class="qa"><h4>Does it need an internet connection?</h4><p>Yes: for the text reader on first use, and for the deck pictures from Decklog.</p></div>
       <div class="qa"><h4>How do I update the app?</h4><p>Replace index.html with the new file and reload: <kbd>F5</kbd> on Windows, <kbd>⌘ Cmd</kbd>+<kbd>R</kbd> on Mac. Images on screen are cleared by a reload, so add them again. This copy is version <span class="build-id">dev</span>.</p></div>
     </div>
@@ -1079,9 +1082,34 @@ function loadScript(src, integrity) {
     document.head.append(s);
   });
 }
+// Can this browser run the text reader? Its engine is WebAssembly, which the page's security policy allows with
+// 'wasm-unsafe-eval'. Browsers that don't know that word block WebAssembly altogether: Safari on iOS and iPadOS 15
+// and older, and Chrome before version 97 (early 2022), which is what Android 5 and older phones are stuck with.
+// Building an empty 8-byte module tells us up front, so those visitors get a plain explanation instead of an error,
+// and don't download the 5 MB reader for nothing.
+function readerSupported() {
+  try { new WebAssembly.Module(Uint8Array.of(0, 97, 115, 109, 1, 0, 0, 0)); return true; } catch { return false; }
+}
+function oldBrowserKind(ua = navigator.userAgent, touch = navigator.maxTouchPoints || 0) {
+  if (/ipad/i.test(ua) || (/macintosh/i.test(ua) && touch > 1)) return 'ipad'; // iPads also say "Macintosh"
+  if (/iphone|ipod/i.test(ua)) return 'iphone';
+  if (/android/i.test(ua)) return 'android';
+  return 'other';
+}
+const OLD_BROWSER = {
+  iphone: 'This iPhone’s iOS is too old to read pictures here. Update to iOS 16 or newer, or type the codes.',
+  ipad: 'This iPad’s iPadOS is too old to read pictures here. Update to iPadOS 16 or newer, or type the codes.',
+  android: 'This phone’s browser is too old to read pictures here. Update Chrome (or your browser) from the Play Store, or type the codes.',
+  other: 'This browser is too old to read pictures here. Update it, or type the codes.',
+};
 function getWorker() {
   if (!workerP) {
     workerP = (async () => {
+      if (!readerSupported()) {
+        const kind = oldBrowserKind();
+        if (firstTimeThisTab('vds:old-browser')) track(`reader-unsupported/${kind}`, `Text reader can't run: browser too old (${kind})`);
+        throw Object.assign(new Error(OLD_BROWSER[kind]), { oldBrowser: true });
+      }
       if (!window.Tesseract) await loadScript(TESS_SRC, TESS_SRI);
       const w = await Tesseract.createWorker('eng', 1, { logger: m => { if (sink) sink(m); } });
       await w.setParameters({ user_defined_dpi: '300' });
@@ -1287,7 +1315,10 @@ function prewarm() {
   if (!workerP) { setEngine('loading', 'Starting text reader…'); sink = engineLogger; }
   getWorker().then(
     () => { if (sink === engineLogger) sink = null; setEngine('ready', 'All set. Your images stay on this device.'); },
-    e => { if (sink === engineLogger) sink = null; setEngine('error', (e && e.message ? e.message : 'Text reader failed to load.') + ' You can still type codes above.'); },
+    e => {
+      if (sink === engineLogger) sink = null;
+      setEngine('error', e && e.oldBrowser ? e.message : (e && e.message ? e.message : 'Text reader failed to load.') + ' You can still type codes above.');
+    },
   );
 }
 
@@ -1453,6 +1484,7 @@ async function scan(src, rect, isRegion) {
     if (isRegion) toast(added ? `Found ${plural(added, 'new code')} in that area` : (items.length ? 'Nothing new in that area' : 'No code found in that area. Try a slightly bigger box, or type it in.'));
   } catch (e) {
     src.error = (e && e.message) ? e.message : String(e);
+    src.errorFinal = !!(e && e.oldBrowser); // trying again won't help: the browser itself is too old
   } finally {
     src.busy = false; src.phase = null; setProgress(src, null); layout(src);
   }
@@ -2428,9 +2460,9 @@ function updateHead(src) {
   if (el.hideBtn) el.hideBtn.textContent = src.collapsed ? 'Show image' : 'Hide image';
   if (el.areaBtn) { el.areaBtn.textContent = src.selecting ? 'Cancel box' : 'Rescan an area'; el.areaBtn.disabled = src.busy || src.collapsed; }
   el.error.hidden = !src.error;
-  if (src.error) el.error.replaceChildren(
+  if (src.error) el.error.replaceChildren(...(src.errorFinal ? [h('span', null, src.error)] : [
     h('span', null, `Couldn’t read this image: ${src.error}`),
-    h('button', { class: 'btn small', type: 'button', onclick: () => scan(src, { x: 0, y: 0, w: src.w, h: src.h }, false) }, 'Try again'));
+    h('button', { class: 'btn small', type: 'button', onclick: () => scan(src, { x: 0, y: 0, w: src.w, h: src.h }, false) }, 'Try again')]));
 }
 
 function setFormat(src, fmt) {
@@ -2829,10 +2861,15 @@ async function copyAll(link) {
      Compare marks: count, then each deck's position counting through all pictures.
      A code is its 34-letter-alphabet value (5-character codes after all 6-character ones), + 2^31 when the deck is
      on the other Decklog site, big-endian.
-   Usage counts (website copy only) form one "share/" group in GoatCounter: share/link-copied, share/sent-with-menu,
-   share/opened, share/open-failed (once per tab and link) and share/short-failed (the short-link service failed and
-   a full link was used). For troubleshooting, each link also gets a row (share/made/…, share/opened/…,
-   share/failed/…) with the link as its title (see trackShareLink). */
+   Usage counts (website copy only) form one "share/" group in GoatCounter:
+     share/link-copied, share/sent-with-menu        a link was handed out
+     share/opened, share/open-failed                a link was opened, or couldn't be (once per tab and link)
+     share/short-failed/<busy|full|refused|down>    no short link, so a full link was used (see makeShareLink)
+     share/paused                                   over 10 links in a minute: sharing paused for 5 minutes
+   For troubleshooting, each link also gets a row with the link itself as its title (see trackShareLink):
+     share/made/<id>, share/opened/<id>             short links
+     share/made-full/<id>, share/opened-full/<id>   full links (the deck codes are in the link)
+     share/failed/<id>                              links that couldn't be opened */
 // Links point at this page when it's on the web; the downloaded file and the Mac app point at the website.
 const SHARE_BASE = /^https?:$/.test(location.protocol) ? location.origin + location.pathname : SHARE_HOME;
 const KEY_SITE = { j: 'jp', e: 'en' }; // the Decklog site letters in format 1 links
@@ -3116,19 +3153,33 @@ function trackShareLink(what, part) {
 const fingerprint = async bytes => toB64url(new Uint8Array(await crypto.subtle.digest('SHA-256', bytes))).slice(0, 10);
 const timeout = ms => (window.AbortSignal && AbortSignal.timeout ? AbortSignal.timeout(ms) : undefined);
 const fail = (message, final) => Object.assign(new Error(message), { final });
-// The link for these results: short when the short-link service stores them, the full link otherwise.
+// The link for these results: short when the short-link service stores them, the full link otherwise. When the full
+// link is used, `why` says why, and GoatCounter gets a share/short-failed/<why> count (the full link itself, which
+// holds the deck codes, is counted as share/made-full/… when it's handed out):
+//   busy     the service is pausing shares from this network (over its per-minute limit)
+//   full     the service's free storage is nearly full
+//   refused  the service turned the data down
+//   down     no answer: offline, a timeout, or Cloudflare's free daily limit used up
+const SHORT_FAILED = {
+  busy: 'Share: short links paused for this network (too many shares), a full link was used',
+  full: 'Share: short-link storage full, a full link was used',
+  refused: 'Share: the short-link service refused the data, a full link was used',
+  down: 'Share: the short-link service didn’t answer, a full link was used',
+};
 async function makeShareLink(share) {
-  const bytes = encodeShare(share), text = toB64url(bytes), full = { part: 'share=2' + text, short: false };
-  if (!SHORT_API || !(window.crypto && crypto.subtle)) return full;
+  const bytes = encodeShare(share), text = toB64url(bytes), full = why => ({ part: 'share=2' + text, short: false, why });
+  if (!SHORT_API || !(window.crypto && crypto.subtle)) return full(null);
+  let why = 'down';
   try {
     const id = await fingerprint(bytes);
     // Plain text, so the browser sends it without an extra permission check first.
     const r = await fetch(`${SHORT_API}/s`, { method: 'POST', body: text, signal: timeout(8000) });
     const j = r.ok ? await r.json() : null;
-    if (j && j.id === id) return { part: 's=' + id, short: true };
-  } catch { /* the full link instead */ }
-  track('share/short-failed', 'Share: the short-link service didn’t answer, a full link was used');
-  return full;
+    if (j && j.id === id) return { part: 's=' + id, short: true, why: null };
+    why = r.status === 429 ? 'busy' : r.status === 507 ? 'full' : r.status >= 400 && r.status < 500 ? 'refused' : 'down';
+  } catch { /* no answer: the full link instead */ }
+  track(`share/short-failed/${why}`, SHORT_FAILED[why]);
+  return full(why);
 }
 // A short link's data from the short-link service, checked against the link's fingerprint.
 async function fetchShort(id) {
@@ -3187,7 +3238,10 @@ async function openShareLink(part) {
   if (state.view !== 'scanner') showView('scanner');
   setHash();
   addShared(parsed);
-  if (firstTimeThisTab('vds:opened:' + hashText(part))) { track('share/opened', 'Share: shared results opened'); trackShareLink('opened', part); }
+  if (firstTimeThisTab('vds:opened:' + hashText(part))) {
+    track('share/opened', 'Share: shared results opened');
+    trackShareLink(part.startsWith('s=') ? 'opened' : 'opened-full', part);
+  }
   requestAnimationFrame(() => $('#sharedNote').scrollIntoView({ behavior: 'smooth', block: 'start' }));
 }
 // The "Shared with you" note above the results, and the address: it keeps the share link while any shared
@@ -3218,13 +3272,50 @@ function copyWhenReady(textPromise) {
   } catch { /* the plain way below */ }
   return textPromise.then(copyText);
 }
+/* Sharing limit (the user's choice): up to SHARE_RATE.max links a minute from one browser. Going over pauses Share
+   for 5 minutes, remembered across reloads, and the share box says so. Normal use never gets near it; it keeps the
+   short-link service from being flooded. (The Worker has the same limit per network, in case this one is bypassed.) */
+const SHARE_RATE = { max: 10, windowMs: 60000, pauseMs: 5 * 60000 };
+const shareLimit = { times: [], until: 0 }; // kept here too, for when the browser blocks storage
+function sharePauseLeft() {
+  const until = Math.max(shareLimit.until, +store.get('sharePause') || 0);
+  return Math.max(0, until - Date.now());
+}
+// Counts one share. False when it's one too many, which starts the pause.
+function countShare() {
+  const now = Date.now(), recent = t => now - t < SHARE_RATE.windowMs;
+  let saved = [];
+  try { saved = JSON.parse(store.get('shareTimes') || '[]').filter(Number.isFinite); } catch { /* start afresh */ }
+  const times = [...new Set([...saved, ...shareLimit.times])].filter(recent);
+  if (times.length >= SHARE_RATE.max) {
+    shareLimit.until = now + SHARE_RATE.pauseMs; shareLimit.times = [];
+    store.set('sharePause', String(shareLimit.until)); store.set('shareTimes', '[]');
+    return false;
+  }
+  times.push(now);
+  shareLimit.times = times; store.set('shareTimes', JSON.stringify(times));
+  return true;
+}
+function showSharePause(justStarted) {
+  const mins = Math.max(1, Math.ceil(sharePauseLeft() / 60000));
+  shareBox.json = null; shareBox.url = shareBox.part = null;
+  $('#shareBox').hidden = false;
+  $('#shareUrl').hidden = $('#shareCopy').hidden = $('#shareSend').hidden = true; // no link: just the message (and ×)
+  $('#shareStatus').textContent = justStarted
+    ? `That’s more than ${SHARE_RATE.max} share links in a minute, so sharing is paused. Wait 5 minutes before sharing more deck lists.`
+    : `Sharing is paused for a moment. Wait ${mins === 1 ? 'about a minute' : `about ${mins} minutes`} before sharing more deck lists.`;
+  if (justStarted) track('share/paused', 'Share: over 10 links in a minute, sharing paused for 5 minutes');
+}
 function shareResults() {
   const n = allFound().length;
   if (!n) return toast('No decks to share yet');
   if (!readyToShare()) return toast('Still scanning. Share once it’s done, so every deck is in the link.');
+  if (sharePauseLeft()) return showSharePause(false);
+  if (!countShare()) return showSharePause(true);
   const share = collectShare(), json = JSON.stringify(share);
   shareBox.json = json; shareBox.url = shareBox.part = null;
   $('#shareBox').hidden = false;
+  $('#shareUrl').hidden = $('#shareCopy').hidden = false;
   $('#shareStatus').textContent = SHORT_API ? 'Making a short link…' : 'Making the link…';
   $('#shareUrl').value = '';
   $('#shareCopy').disabled = $('#shareSend').disabled = true;
@@ -3234,15 +3325,17 @@ function shareResults() {
   made.then(async r => {
     if (shareBox.json !== json) return; // closed, or Share pressed again
     shareBox.url = r.url; shareBox.part = r.part;
-    trackShareLink('made', r.part);
+    trackShareLink(r.short ? 'made' : 'made-full', r.part); // a full link's row has the deck codes in its link
     $('#shareUrl').value = r.url;
     $('#shareCopy').disabled = $('#shareSend').disabled = false;
     const ok = await copied;
     if (shareBox.json !== json) return;
     if (ok) track('share/link-copied', 'Share: link copied');
-    $('#shareStatus').textContent = !r.short && SHORT_API
-      ? `The short-link service didn’t answer, so here’s the full link instead. It works the same${ok ? ', and it’s copied' : ''}.`
-      : `${r.short ? 'Short link' : 'Link'} ready${ok ? ' and copied. Paste it anywhere to send it.' : '.'}`;
+    const copiedNote = ok ? ', and it’s copied' : '';
+    $('#shareStatus').textContent = r.short || !r.why
+      ? `${r.short ? 'Short link' : 'Link'} ready${ok ? ' and copied. Paste it anywhere to send it.' : '.'}`
+      : r.why === 'busy' ? `Short links are paused for a few minutes on this network, so here’s the full link instead. It works the same${copiedNote}.`
+      : `The short-link service isn’t available right now, so here’s the full link instead. It works the same${copiedNote}.`;
   });
 }
 async function copyShareBox() {
@@ -3518,6 +3611,7 @@ setTimeout(prewarm, 300);
 // Test hooks for the test bench (tests/), only on a local test server: not on the website or in local copies.
 if (TESTING) window.__vds = {
   CFG, state, readWords, extractItems, analyzeGrid, track, collectShare, openShareLink, unpackShare, readShare, encodeShare, decodeShare,
+  readerSupported, oldBrowserKind, OLD_BROWSER, SHARE_RATE, sharePauseLeft,
   setShortApi(url) { SHORT_API = url; },
   async shareLink() { return `${SHARE_BASE}#${(await makeShareLink(collectShare())).part}`; },
   async scanUrl(url, name) {

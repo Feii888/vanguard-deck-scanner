@@ -17,7 +17,8 @@ X post pictures are looked up through FxTwitter. The text reader (Tesseract.js) 
 by a small Cloudflare Worker under a code made from the results themselves, so the same results always get the
 same link; nothing about who shared them is stored. If it can't be reached, Share falls back to a longer link that
 carries the results itself, after the `#` (browsers never send that part to a server). Links made in the
-downloaded file or the Mac app point to the website.
+downloaded file or the Mac app point to the website. Sharing is limited to 10 links a minute per browser, then
+pauses for 5 minutes.
 
 The website copy counts visits and a few app actions (such as "scan started", "X link used" or "results shared")
 with [GoatCounter](https://www.goatcounter.com/), including the public address of each X post that gets scanned
