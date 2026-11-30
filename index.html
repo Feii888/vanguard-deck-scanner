@@ -1,12 +1,15 @@
 <!doctype html>
+<!-- Vanguard Deck Scanner. © 2026 Feii888. All rights reserved.
+     The original: https://feii888.github.io/vanguard-deck-scanner/
+     Please share that link rather than putting a copy of this app on another website. -->
 <html lang="en">
 <head>
 <meta charset="utf-8">
 <!-- csp:start (written by tools/prepare-page.ps1) -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-mzseEu4WIJ5qydNQDZM+wFJdx1m0O/BBxHSdlXp11TM=' https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js@v5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/ https://gc.zgo.at/count.v4.js 'wasm-unsafe-eval'; worker-src blob: https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js@v5.1.1/; child-src blob: https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js@v5.1.1/; connect-src 'self' https: data: blob:; img-src 'self' data: blob: https://decklog.bushiroad.com https://decklog-en.bushiroad.com https://pbs.twimg.com https://feii888.goatcounter.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-/RQAiduv2g+qL+E8AoB+SOw1/r3Hb8w6XTYe2yAW6C0=' https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js@v5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js-core@v5.1.1/ https://gc.zgo.at/count.v4.js 'wasm-unsafe-eval'; worker-src blob: https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js@v5.1.1/; child-src blob: https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/ https://cdn.jsdelivr.net/npm/tesseract.js@v5.1.1/; connect-src 'self' https: data: blob:; img-src 'self' data: blob: https://decklog.bushiroad.com https://decklog-en.bushiroad.com https://pbs.twimg.com https://feii888.goatcounter.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; manifest-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
 <!-- csp:end -->
 <!-- The version, stamped by tools/prepare-page.ps1 when the site is built. -->
-<meta name="build" content="2026-11-30.1403">
+<meta name="build" content="2026-11-30.1509">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Vanguard Deck Scanner</title>
 <meta name="description" content="Paste or drop Cardfight!! Vanguard results images or X links, read every Decklog deck code in them, and see each deck's snapshot, grouped by team and seed.">
@@ -201,6 +204,17 @@ body.dragging .drop::after {
 .shared-note p b { font: 700 15px var(--f-display); margin-right: 8px; }
 .shared-note .btn.ghost { background: var(--surface); }
 .shared-note .btn.ghost:hover { background: var(--sunk); }
+/* Shown only when the page runs on a website other than the original (see noteCopy). */
+.copy-note {
+  margin-top: 12px; padding: 10px 14px 10px 18px; border-radius: 12px; font-size: 14px;
+  background: var(--warn-soft); box-shadow: inset 4px 0 0 var(--warn);
+}
+.copy-note p { margin: 0; }
+.copy-note b { font-weight: 600; }
+.copy-note a { overflow-wrap: anywhere; }
+/* Copyright line at the bottom of every tab. */
+.foot { margin-top: 32px; padding-top: 14px; border-top: 1px solid var(--line); text-align: center; font-size: 12.5px; color: var(--muted); }
+.foot p { margin: 0 auto; max-width: 72ch; }
 /* The share link, shown under the results bar after pressing Share. */
 .share-box {
   flex-basis: 100%; display: grid; gap: 6px; padding: 10px 12px 10px 16px; border-radius: 10px;
@@ -622,6 +636,9 @@ body.has-decks { padding-bottom: 96px; }
   <!-- app-mark:end -->
 </svg>
 <div class="wrap">
+  <div class="copy-note" id="copyNote" role="note" hidden>
+    <p>This is an <b>unofficial copy</b> of Vanguard Deck Scanner. The original is at <a href="https://feii888.github.io/vanguard-deck-scanner/">feii888.github.io/vanguard-deck-scanner</a>.</p>
+  </div>
   <header class="top">
     <div class="brand">
       <svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><use href="#app-mark"/></svg>
@@ -848,11 +865,16 @@ body.has-decks { padding-bottom: 96px; }
       <div class="qa hosted-only" hidden><h4>Where do I get the Mac app?</h4><p><a href="Vanguard%20Deck%20Scanner%20for%20Mac.zip" download>Download Vanguard Deck Scanner for Mac (zip)</a>. Unzip it, move the app to Applications and allow it once, as described below.</p></div>
       <div class="qa"><h4>The Mac app says Apple can't check it for malware. Is it safe?</h4><p>That message appears for every app that isn't signed with a paid Apple developer certificate. Allow it once: on macOS 15 or newer, open System Settings → Privacy &amp; Security and click Open Anyway; on older versions, right-click the app, choose Open, then Open again. Inside the app is a short launcher script and this page, and you can read both (right-click the app → Show Package Contents). If you'd rather not approve anything, open the .html file instead: it runs inside your browser with no prompt.</p></div>
       <div class="qa"><h4>Are my images uploaded anywhere?</h4><p>No. Text is read inside your browser. Only the deck codes go to Decklog, to fetch the deck pictures. For an X link, the post's number goes to FxTwitter, a free public service that lists the post's pictures, and the pictures download from X's own image server. The text reader itself (about 5 MB) downloads once from jsDelivr. On the website copy, anonymous visit counts go to GoatCounter (see the next question).</p></div>
-      <div class="qa"><h4>Does it count visitors?</h4><p>Only the website copy (feii888.github.io). It counts visits and a few actions, such as “scan started”, “X link used”, “results shared”, “shared results opened” or “every code found”, with GoatCounter, so its maker can see how much it gets used. For an X link, it also records which post was scanned (the post's public address, such as x.com/account/status/number). For sharing, it records each share link that's made, opened or fails to open (usually the short link, like …/#s=k7Qp2xNa9F), when a full link had to be used instead and why, and when sharing was paused, so its maker can check links that don't work. It also notes when a browser is too old to read pictures (just the kind of device, like “iPhone”). Opening a recorded link shows only what was shared: the deck codes, placements, seats and X posts. It sets no cookies and doesn't record who you are; pictures and other links are never sent. GoatCounter only sees what any website sees: the browser, screen size, country and the page you came from. The downloaded .html file and the Mac app count nothing.</p></div>
+      <div class="qa"><h4>Does it count visitors?</h4><p>Only the website copy (feii888.github.io). It counts visits and a few actions, such as “scan started”, “X link used”, “results shared”, “shared results opened” or “every code found”, with GoatCounter, so its maker can see how much it gets used. For an X link, it also records which post was scanned (the post's public address, such as x.com/account/status/number). For sharing, it records each share link that's made, opened or fails to open (usually the short link, like …/#s=k7Qp2xNa9F), when a full link had to be used instead and why, and when sharing was paused, so its maker can check links that don't work. It also notes when a browser is too old to read pictures (just the kind of device, like “iPhone”). Opening a recorded link shows only what was shared: the deck codes, placements, seats and X posts. It sets no cookies and doesn't record who you are; pictures and other links are never sent. GoatCounter only sees what any website sees: the browser, screen size, country and the page you came from. The downloaded .html file and the Mac app count nothing. A copy of the app on another website sends only that website's address, once per visit, so its maker can find copies.</p></div>
       <div class="qa"><h4>Does it need an internet connection?</h4><p>Yes: for the text reader on first use, and for the deck pictures from Decklog.</p></div>
       <div class="qa"><h4>How do I update the app?</h4><p>Replace index.html with the new file and reload: <kbd>F5</kbd> on Windows, <kbd>⌘ Cmd</kbd>+<kbd>R</kbd> on Mac. Images on screen are cleared by a reload, so add them again. This copy is version <span class="build-id">dev</span>.</p></div>
+      <div class="qa"><h4>Can I put this app on my own website?</h4><p>Please share the link instead: <a href="https://feii888.github.io/vanguard-deck-scanner/">feii888.github.io/vanguard-deck-scanner</a> always has the newest version, and share links open there. You're welcome to download the .html file or the Mac app for your own use, but the app is copyrighted (all rights reserved), so copying it to another website or reusing its code isn't allowed. A copy on another website shows a note pointing to the original, and short share links don't open there.</p></div>
     </div>
   </section>
+
+  <footer class="foot">
+    <p>© 2026 Feii888. All rights reserved. Please share <a href="https://feii888.github.io/vanguard-deck-scanner/">the link</a> rather than putting the app on another website.</p>
+  </footer>
 </div>
 
 <div class="lb" id="lb" hidden role="dialog" aria-modal="true" aria-labelledby="lbCode">
@@ -877,6 +899,7 @@ body.has-decks { padding-bottom: 96px; }
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
+// Vanguard Deck Scanner. © 2026 Feii888. All rights reserved. The original: https://feii888.github.io/vanguard-deck-scanner/
 (() => {
 'use strict';
 
@@ -889,6 +912,7 @@ const COUNTER = 'https://feii888.goatcounter.com/count';                  // usa
 const COUNTER_SRC = 'https://gc.zgo.at/count.v4.js';
 const COUNTER_SRI = 'sha384-nRw6qfbWyJha9LhsOtSb2YJDyZdKvvCFh0fJYlkquSFjUxp9FVNugbfy8q1jdxI+';
 const SHARE_HOME = 'https://feii888.github.io/vanguard-deck-scanner/';      // where share links point
+const HOME_HOST = new URL(SHARE_HOME).hostname;                            // the original website
 let SHORT_API = 'https://vds-share.deckshare.workers.dev';                // short-link Worker; empty: full links only
 const MAX_IMAGE_BYTES = 30 * 1024 * 1024;                                  // bigger pictures are refused
 // The version, stamped in by build-site.ps1 ("dev" when run from the project folder).
@@ -1012,7 +1036,7 @@ let nextId = 1;
 // personal, and never pictures. The links it records are a scanned X post's public address and, for
 // troubleshooting, share links made or opened (usually the short #s= link; opening one shows the shared decks).
 // Local copies (the .html file, the Mac app) count nothing.
-const COUNTED = location.protocol === 'https:' && location.hostname === 'feii888.github.io';
+const COUNTED = location.protocol === 'https:' && location.hostname === HOME_HOST;
 const pendingCounts = [];
 function track(path, title) {
   if (TESTING) { // the test bench reads what would have been sent
@@ -1028,6 +1052,25 @@ function startCounting() {
   const s = h('script', { src: COUNTER_SRC, integrity: COUNTER_SRI, crossorigin: 'anonymous', 'data-goatcounter': COUNTER });
   s.async = true;
   s.onload = () => { while (pendingCounts.length) pendingCounts.shift()(); };
+  document.head.append(s);
+}
+// A copy on someone else's website: any web address other than the original or a local test server. The downloaded
+// .html file and the Mac app open from the computer itself (file:), so they never count as copies.
+const isCopy = (loc = location) => /^https?:$/.test(loc.protocol) && loc.hostname !== HOME_HOST
+  && !/^(localhost|127\.0\.0\.1|\[::1\])$/.test(loc.hostname);
+// On a copy: a note pointing to the original, and one GoatCounter count with the copy's address (once per tab), so
+// copies can be found. Nothing else is counted there.
+function noteCopy() {
+  $('#copyNote').hidden = false;
+  if (!firstTimeThisTab('vds:copy-seen')) return;
+  const path = `copy-seen/${location.hostname}`, title = `Unofficial copy: ${(location.origin + location.pathname).slice(0, 500)}`;
+  if (TESTING) { track(path, title); return; } // the test bench reads what would have been sent
+  const s = h('script', {
+    src: COUNTER_SRC, integrity: COUNTER_SRI, crossorigin: 'anonymous',
+    'data-goatcounter': COUNTER, 'data-goatcounter-settings': '{"no_onload":true}', // no page view, just this count
+  });
+  s.async = true;
+  s.onload = () => { try { window.goatcounter.count({ path, title, event: true }); } catch { /* blocked */ } };
   document.head.append(s);
 }
 
@@ -3534,6 +3577,7 @@ function applyPlatform() {
       h('link', { rel: 'apple-touch-icon', href: 'apple-touch-icon.png' }));
     document.querySelectorAll('.hosted-only').forEach(e => { e.hidden = false; });
   }
+  if (isCopy()) noteCopy();
   startCounting();
 }
 document.addEventListener('click', e => {
@@ -3611,7 +3655,7 @@ setTimeout(prewarm, 300);
 // Test hooks for the test bench (tests/), only on a local test server: not on the website or in local copies.
 if (TESTING) window.__vds = {
   CFG, state, readWords, extractItems, analyzeGrid, track, collectShare, openShareLink, unpackShare, readShare, encodeShare, decodeShare,
-  readerSupported, oldBrowserKind, OLD_BROWSER, SHARE_RATE, sharePauseLeft,
+  readerSupported, oldBrowserKind, OLD_BROWSER, SHARE_RATE, sharePauseLeft, isCopy, noteCopy,
   setShortApi(url) { SHORT_API = url; },
   async shareLink() { return `${SHARE_BASE}#${(await makeShareLink(collectShare())).part}`; },
   async scanUrl(url, name) {

@@ -24,4 +24,8 @@ The website copy counts visits and a few app actions (such as "scan started", "X
 with [GoatCounter](https://www.goatcounter.com/), including the public address of each X post that gets scanned
 and, for troubleshooting, each share link made or opened (usually the short `#s=` link; opening it shows the
 shared decks). No cookies, nothing personal, and never pictures or other links. The downloaded `index.html` and
-the Mac app count nothing.
+the Mac app count nothing. A copy of the app on another website sends only that website's address, so copies can be
+found.
+
+© 2026 Feii888. All rights reserved. You're welcome to use the app and to download it for your own use, but please
+don't copy it to another website or reuse its code: share the link instead. See `LICENSE`.

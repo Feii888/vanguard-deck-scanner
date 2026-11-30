@@ -1,0 +1,16 @@
+Vanguard Deck Scanner
+Copyright (c) 2026 Feii888. All rights reserved.
+
+The original: https://feii888.github.io/vanguard-deck-scanner/
+
+This app's code, text, design and icons are not licensed for reuse. You may:
+- use the app on the website above;
+- download index.html or the Mac app and run them on your own devices, for your own use.
+
+Without written permission from the copyright holder, you may not copy, modify, publish, distribute, sell or
+re-host this app or any part of it, and you may not put it on another website.
+
+Parts made by others keep their own licences and are not covered by this notice: the text reader Tesseract.js
+(Apache License 2.0) and the fonts Chakra Petch, Inter and JetBrains Mono (SIL Open Font License 1.1) load from
+their own servers. Deck pictures belong to their owners and load from Decklog. Cardfight!! Vanguard is a trademark
+of Bushiroad; this app is a fan-made tool and is not made, endorsed or supported by Bushiroad.
